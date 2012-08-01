@@ -74,24 +74,23 @@ Options:
 ### Prepare a storage device
 
 #### **WARNING**: The following commands will destroy all data on the storage device.
-First create a bootable partition layout and a file system using makestick.sh.
+First create a bootable partition layout and a file system using makestick.sh. 
+(Replace /dev/sdX with the block device of your storage device in the following sections)
 
 <pre>
 cd ScreenInvader
-# see makestick.log for verbose output
+# See makestick.log for verbose output
 sudo ./makestick.sh /dev/sdX 500
 </pre>
 
 ### Bootstrap the file system
-
 Mount the first partition and bootstrap the file system.
 <pre>
-mount /dev/sdX1 /media/screeninvader
+sudo mount /dev/sdX1 /media/screeninvader
 cd ScreenInvader
 # see bootstrap.log for verbose output
-./bootstrap.sh /media/screeninvader
+sudo ./bootstrap.sh /media/screeninvader
 </pre>
 
 ## Boot it!
-
 You just need to insert the storage device into the PC/Notebook you want to host the ScreenInvader and power it on though you might need to configure the boot order in the bios settings to boot from the storage device first.
