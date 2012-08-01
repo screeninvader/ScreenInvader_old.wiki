@@ -38,7 +38,7 @@ xzcat screeninvader.dd.xz > /dev/sdX
 
 ## Building the ScreenInvader system from scratch
 
-Creating a custom ScreenInvader file system from scratch is only support on Linux.
+Creating a custom ScreenInvader file system from scratch is only supported on Linux.
 First you need to fetch the latest source code.
 <pre>
 git clone https://github.com/Metalab/ScreenInvader.git
