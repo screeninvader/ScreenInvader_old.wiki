@@ -22,18 +22,16 @@ You need xz-utils to decompress the image.
 xzcat screeninvader.dd.xz > /dev/sdX
 </pre>
 
-=== Windows ===
 
-The process of installing the ScreenInvader image to your storage device on windows is also quite straight forward.
+## Windows
 
-
-*First, extract the .xz image, if you don't have any software to do so, you can use ''7-zip for Windows''.
-**Download 7-zip from [http://www.7-zip.org/ here].
-**Install 7-zip
-*The extracted image file will have the extension .dd, but the program we use to write the image doesn't associate with this extension, so right click the file and choose rename, and replace the .dd with .img
-*Download the image writer from [https://launchpad.net/win32-image-writer/+download here], choosing the latest release of the binary [the first download link].
-*Extract the contents of the .zip to a known directory.
-*Run the .exe labled 'W32DiskImager.exe'
-*Select the ScreenInvader Image file
-*Select the drive letter/mount point for the storage device [please verify this is the correct device]
-*Click 'Write' to begin writing the image to the storage device.
+* First, extract the .xz image, if you don't have any software to do so, you can use ''7-zip for Windows''.
+* Download 7-zip from [http://www.7-zip.org/ here].
+* Install 7-zip
+* The extracted image file will have the extension .dd, but the program we use to write the image doesn't associate with this extension, so right click the file and choose rename, and replace the .dd with .img
+* Download the image writer from [https://launchpad.net/win32-image-writer/+download here], choosing the latest release of the binary [the first download link].
+* Extract the contents of the .zip to a known directory.
+* Run the .exe labled 'W32DiskImager.exe'
+* Select the ScreenInvader Image file
+* Select the drive letter/mount point for the storage device [please verify this is the correct device]
+* Click 'Write' to begin writing the image to the storage device.
