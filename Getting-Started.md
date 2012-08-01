@@ -92,7 +92,6 @@ cd ScreenInvader
 ./bootstrap.sh /media/screeninvader
 </pre>
 
-### Boot it!
+## Boot it!
 
-Basically you just need to insert the storage device into the PC/Notebook you want to host the ScreenInvader and power it on.
-You might need to configure the boot order in the bios settings to try to boot from the storage device first.
+You just need to insert the storage device into the PC/Notebook you want to host the ScreenInvader and power it on though you might need to configure the boot order in the bios settings to boot from the storage device first.
