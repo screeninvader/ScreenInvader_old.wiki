@@ -1,5 +1,10 @@
 You can use virtual machines to test your ScreenInvader builds if you don't have spare hardware at hands.
 
+# Unpacking
+<pre>
+unxz screeninvader.dd.xz
+<pre>
+
 # Qemu
 
 Qemu works very well and is the most flexible choice, though it does not support graphics acceleration which makes it a bad choice for testing video playback related features.
