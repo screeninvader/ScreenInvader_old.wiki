@@ -1,4 +1,3 @@
-
 ## Building the ScreenInvader system from scratch
 
 Creating a custom ScreenInvader file system from scratch is only supported on Linux.
@@ -81,5 +80,39 @@ To use apt-cacher-ng for bootstrapping just supply the port it is listening to, 
 <pre>
 # default port of apt-cacher-ng is 3142
 ./bootstrap.sh -p 3142 chrootdir
+</pre>
+
+#### Applying changes without bootstrapping from scratch
+
+If you already have a bootstrap and you just want to hack on ScreenInvader features, do bugfixes or change package selection you don't need to build the file system from scratch.
+
+##### Changing package selection
+
+Let's say you just want to add a new package. Simply open bootstrap.sh in a text editor and add it to the list of packages defined in "PKG_WHITE". Then run bootstrap.sh with the "-d" to suppress the invocation of debootstrap.
+
+<pre>
+# does apply package configuration and copy the ScreenInvader code but won't debootstrap a new system.
+./bootstrap.sh -d chrootdir
+</pre>
+
+##### Bugfixing / Hacking features
+
+You're fine with the package selection and system configuration and just want to hack on ScreenInvader source code?  Run bootstrap.sh with the "-u" to suppress the invocation of debootstrap and package configuration.
+
+<pre>
+# Copies changes to the ScreenInvader code only.
+./bootstrap.sh -u chrootdir
+</pre>
+
+##### Debugging
+
+Oops. Something not right? First have a look at the logfiles, in particular makestick.log and bootstrap.log should reveal what happened. But sometimes debugging the system cold is to much of an effort. In that case you might want to bootstrap a system with extra-packages (defined in PKG_EXTRA) and debugging options enabled using the "-x" flag.
+
+<pre>
+# often it's a good idea to have some spare disk space for debugging. 
+./makestick /dev/sdX 1000
+
+# Bootstrap with extra packages and debugging options.
+./bootstrap.sh -x chrootdir
 </pre>
 
