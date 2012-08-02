@@ -2,7 +2,7 @@
 * A screen
 * A speaker system.
 * An ethernet connection since wifi is currently not supported.
-* A x86 compatible PC/Notebook. (Though ARM has some basic support - see: [[Hacking]])
+* A x86 compatible PC/Notebook. (Though there is some basic support for ARM - see: [[Hacking]])
 * An external storage device with at least 512MB. (e.g. a USB stick or SD card)
 
 ## Install the pre-built image
