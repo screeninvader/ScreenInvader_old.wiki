@@ -25,3 +25,10 @@ qemu -sdl -hda screeninvader.dd -net user,hostfwd=tcp::5555-:80 -net nic -m 256
 </pre>
 
 Note that "-net user,hostfwd=tcp::5555-:80" does not allow any incoming network traffic to the guest system except for tcp connections on port 5555 of the host system which are forwarded to the webserver of the guest system. Please refer to the qemu documentation for more information on how to configure network settings.
+
+# VirtualBox
+
+## Howto makethe .vdi ImageFile
+<pre>
+vboxmanage convertfromraw screeninvader.dd screeninvader.dd.vdi
+</pre>
