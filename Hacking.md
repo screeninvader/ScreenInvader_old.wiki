@@ -1,3 +1,5 @@
+You might also want to have a look at: [[Testing in a VM]]
+
 ## Building the ScreenInvader system from scratch
 
 Creating a custom ScreenInvader file system from scratch is only supported on Linux.
