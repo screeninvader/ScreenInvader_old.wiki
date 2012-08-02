@@ -3,7 +3,7 @@ You can use virtual machines to test your ScreenInvader builds if you don't have
 # Unpacking
 <pre>
 unxz screeninvader.dd.xz
-<pre>
+</pre>
 
 # Qemu
 
