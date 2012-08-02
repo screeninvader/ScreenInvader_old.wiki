@@ -28,7 +28,7 @@ Note that "-net user,hostfwd=tcp::5555-:80" does not allow any incoming network 
 
 # VirtualBox
 
-## Howto makethe .vdi ImageFile
+## Howto make the .vdi ImageFile
 <pre>
 vboxmanage convertfromraw screeninvader.dd screeninvader.dd.vdi
 </pre>
