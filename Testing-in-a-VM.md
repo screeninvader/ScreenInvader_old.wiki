@@ -1,0 +1,27 @@
+You can use virtual machines to test your ScreenInvader builds if you don't have spare hardware at hands.
+
+# Qemu
+
+Qemu works very well and is the most flexible choice, though it does not support graphics acceleration which makes it a bad choice for testing video playback related features.
+Even without kvm qemu does a good job but if kvm is available for your system you'll have a better experience enabling it (Requirements for KVM support: http://www.linux-kvm.org/page/FAQ#What_do_I_need_to_use_KVM.3F). 
+
+## Enabling kvm
+To enable kvm you need to load the kernel modules for your cpu.
+<pre>
+modprobe kvm
+# if your host system has an amd cpu please load kvm-amd instead of kvm-intel
+modprobe kvm-intel
+</pre>
+
+## Running qemu with kvm support
+<pre>
+qemu -sdl -enable-kvm -hda screeninvader.dd -net user,hostfwd=tcp::5555-:80 -net nic -m 256
+</pre>
+
+## Running qemu without kvm support
+
+<pre>
+qemu -sdl -hda screeninvader.dd -net user,hostfwd=tcp::5555-:80 -net nic -m 256
+</pre>
+
+Note that "-net user,hostfwd=tcp::5555-:80" does not allow any incoming network traffic to the guest system except for tcp connections on port 5555 of the host system which are forwarded to the webserver of the guest system. Please refer to the qemu documentation for more information on how to configure network settings.
