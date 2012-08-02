@@ -1,3 +1,5 @@
+
+
 ## Building the ScreenInvader system from scratch
 
 Creating a custom ScreenInvader file system from scratch is only supported on Linux.
@@ -37,7 +39,7 @@ Options:
 
 #### **WARNING**: The following commands will destroy all data on the storage device.
 First create a bootable partition layout and a file system using makestick.sh. 
-(Replace /dev/sdX with the block device of your storage device in the following sections)
+(Replace /dev/sdX with the path to your storage device in the following sections)
 
 <pre>
 cd ScreenInvader
