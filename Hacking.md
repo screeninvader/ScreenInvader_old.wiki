@@ -43,6 +43,9 @@ First create a bootable partition layout and a file system using makestick.sh.
 
 <pre>
 cd ScreenInvader
+# make sure the device is not mounted
+sudo umount /dev/sdX
+
 # See makestick.log for verbose output
 sudo ./makestick.sh /dev/sdX 500
 </pre>
