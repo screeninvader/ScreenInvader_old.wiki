@@ -1,5 +1,4 @@
 
-
 ## Building the ScreenInvader system from scratch
 
 Creating a custom ScreenInvader file system from scratch is only supported on Linux.
@@ -10,7 +9,7 @@ git clone https://github.com/Metalab/ScreenInvader.git
 
 In the base directory of the ScreenInvader project tree there are two scripts of interest: makestick.sh and bootstrap.sh.
 
-* makestick.sh is reponsible for preparing a storage device (e.g. USB stick) for a ScreenInvader file system.
+* makestick.sh is responsible for preparing a storage device (e.g. USB stick) for a ScreenInvader file system.
 * bootstrap.sh is responsible for doing all necessary steps for creating a ScreenInvader file system.
 
 <pre>
@@ -55,3 +54,32 @@ cd ScreenInvader
 # see bootstrap.log for verbose output
 sudo ./bootstrap.sh /media/screeninvader
 </pre>
+
+## Tinker
+
+If you want to do more than just building the latest ScreenInvader you'll need more comfort since bootstrapping it from scratch every time is pretty time consuming. The following sections will guide you through the necessary steps to give a more agile hacking environment.
+
+### Caching Debian packages
+
+apt-cacher-ng is a proxy for debian packages. Sometimes it is not evitable to bootstrap images from scratch repeatedly. Using a package cache does accelerate that process a lot.
+
+#### Installing [apt-cacher-ng](http://www.unix-ag.uni-kl.de/~bloch/acng)
+
+The default [configuration](http://www.unix-ag.uni-kl.de/~bloch/acng/html/index.html) of apt-cacher-ng should be fine as it is.
+On debian based systems you just need to install the corresponding package and start the daemon.
+
+<pre>
+aptitude install apt-cacher-ng
+/etc/init.d/apt-cacher-ng start
+</pre>
+
+#### Bootstrapping using apt-cacher-ng
+
+Please keep in mind that apt-cacher-ng is not a mirror. The first time you download a package you don't have any benefit of using it but the next time it will be significantly faster.
+To use apt-cacher-ng for bootstrapping just supply the port it is listening to, to the bootstrap.sh script.
+
+<pre>
+# default port of apt-cacher-ng is 3142
+./bootstrap.sh -p 3142 chrootdir
+</pre>
+
