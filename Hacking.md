@@ -115,7 +115,7 @@ Oops. Something not right? First have a look at the logfiles, in particular make
 
 <pre>
 # often it's a good idea to have some spare disk space for debugging. 
-./makestick /dev/sdX 1000
+./makestick.sh /dev/sdX 1000
 
 # Bootstrap with extra packages and debugging options.
 ./bootstrap.sh -x chrootdir
