@@ -1,6 +1,5 @@
 You can use virtual machines to test your ScreenInvader builds if you don't have spare hardware at hands.
-
-# Unpacking
+To boot from a ScreenInvader image you'll need to unpack it first.
 <pre>
 unxz screeninvader.dd.xz
 </pre>
@@ -20,13 +19,8 @@ modprobe kvm-intel
 
 ## Running qemu with kvm support
 <pre>
+# if you don't have kvm support just ommit the "-enable-kvm" switch
 qemu -sdl -enable-kvm -hda screeninvader.dd -net user,hostfwd=tcp::5555-:80 -net nic -m 256
-</pre>
-
-## Running qemu without kvm support
-
-<pre>
-qemu -sdl -hda screeninvader.dd -net user,hostfwd=tcp::5555-:80 -net nic -m 256
 </pre>
 
 Note that "-net user,hostfwd=tcp::5555-:80" does not allow any incoming network traffic to the guest system except for tcp connections on port 5555 of the host system which are forwarded to the webserver of the guest system. Please refer to the qemu documentation for more information on how to configure network settings.
