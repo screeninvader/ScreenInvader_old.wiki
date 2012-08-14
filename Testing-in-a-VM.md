@@ -20,13 +20,13 @@ modprobe kvm-intel
 ## Running qemu with kvm support
 <pre>
 # if you don't have kvm support just ommit the "-enable-kvm" switch
-qemu -soundhw ac97 -sdl -enable-kvm -hda screeninvader.dd -net user,hostfwd=tcp::5555-:80 -net nic -m 256
+qemu -soundhw ac97 -sdl -enable-kvm -hda screeninvader.dd -net user,hostfwd=tcp::5555-:80,hostfwd=tcp::5556-:22 -net nic -m 256
 
 # Ubuntu 12.04 LTS
-qemu-system-{arch} -soundhw ac97 -sdl -enable-kvm -hda screeninvader.dd -net user,hostfwd=tcp::5555-:80 -net nic -m 256
+qemu-system-{arch} -soundhw ac97 -sdl -enable-kvm -hda screeninvader.dd -net user,hostfwd=tcp::5555-:80,hostfwd=tcp::5556-:22 -net nic -m 256
 </pre>
 
-Note that "-net user,hostfwd=tcp::5555-:80" does not allow any incoming network traffic to the guest system except for tcp connections on port 5555 of the host system which are forwarded to the webserver of the guest system. Please refer to the qemu documentation for more information on how to configure network settings.
+Note that "-net user,hostfwd=tcp::5555-:80,hostfwd=tcp::5556-:22" does not allow any incoming network traffic to the guest system except for tcp connections on port 5555 and 5556 of the host system which are forwarded to the webserver and ssh server of the guest system. Please refer to the qemu documentation for more information on how to configure network settings.
 
 # VirtualBox
 
