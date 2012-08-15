@@ -51,12 +51,18 @@ sudo ./makestick.sh /dev/sdX 500
 </pre>
 
 ### Bootstrap the file system
-Mount the first partition and bootstrap the file system.
+Bootstrap the file system into a temporary directory.
 <pre>
-sudo mount /dev/sdX1 /media/screeninvader
-cd ScreenInvader
-# see bootstrap.log for verbose output
-sudo ./bootstrap.sh /media/screeninvader
+# see bootstrap.log for verbose output.
+sudo ./bootstrap.sh ./tmp/
+</pre>
+
+### Copy the file system ###
+Mount the storage device and copy the generated file system.
+<pre>
+sudo mkdir /media/screeninvader/
+sudo mount /dev/sdX1 /media/screeninvader/
+cp -a ./tmp/* /media/screeninvader/
 </pre>
 
 ## Tinker
