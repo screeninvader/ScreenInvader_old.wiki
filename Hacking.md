@@ -1,4 +1,4 @@
-You might also want to have a look at: [[Testing in a VM]]
+You might also want to have a look at: [[Build a VM from scratch]] and [[Testing in a VM]]
 
 ## Building the ScreenInvader system from scratch
 
