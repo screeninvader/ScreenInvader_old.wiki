@@ -1,8 +1,6 @@
-This has only been tested on Ubuntu 12.04 LTS so far, on OpenSuse the partition can not be mounted using the /dev/loop0p1 device.
-
 To build a VM image from scratch you can use the makeimage script. The script creates a file (tsarbomba.dd, roughly 1.5G in size) and configures it as block device via losetup. This loopback device is then used as the target for the makedisk script. 
 
-# create and prepare the tsarmbomba.dd file, setup the loopback device and mount the screen invader partition  
+# Create and prepare the tsarmbomba.dd file, setup the loopback device and mount the screen invader partition  
 
 <pre>
 $ sudo ./makeimage.sh 1000
@@ -24,17 +22,23 @@ Umount file system: ok
 Remove temporary mount dir: ok
 Install syslinux mbr: ok
 Check file system: ok
-Mounting screen invader parition /dev/loop0p1 on mountpoint ../chrootdir: ok
+Mounting screen invader partition on ../chrootdir: ok
 </pre>
 
-# Bootstrap as usual ...
+# Then bootstrap as usual
 
 <pre>
 $ sudo ./bootstrap.sh $args ../chrootdir/
 </pre>
 
-# ... and umount the screen invader partition and detach the loop device afterwards.
+# Unmount chrootdir ...
 
 <pre>
-$ sudo ./cleanup.sh
+$ sudo umount ../chrootdir/
+</pre>
+
+# ... and run the disk image in qemu with
+
+<pre>
+$ ./runimage.sh
 </pre>
