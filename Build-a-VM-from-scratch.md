@@ -1,10 +1,12 @@
-To build a VM image from scratch you can use the makeimage script. The script creates a file (tsarbomba.dd, roughly 1.5G in size) and configures it as block device via losetup. This loopback device is then used as the target for the makedisk script. 
+To build a VM image from scratch you can use the makeimage script. The script creates a file (tsarbomba.dd) and configures it as block device via losetup. This loopback device is then used as the target for the makedisk script.
+Don't forget to check your max_part setting of the loop module. On e.g. openSUSE 12.1 this is not set at all and means that you don't get devices for the partitions on your loop devices ([lwn article](http://lwn.net/Articles/274113/)).
 
 # Create and prepare the tsarmbomba.dd file, setup the loopback device and mount the screen invader partition  
 
 <pre>
 $ sudo ./makeimage.sh 1000
-Creating disk image file tsarbomba.dd: ok
+Mountpoint ../chrootdir is unused: ok
+Creating disk image file tsarbomba.dd of size 1000 MB: ok
 Setting up disk image file on loopback device /dev/loop0: ok
 'extlinux' installed: ok
 'parted' installed: ok
@@ -22,6 +24,7 @@ Umount file system: ok
 Remove temporary mount dir: ok
 Install syslinux mbr: ok
 Check file system: ok
+Detaching disk image file: ok
 Mounting screen invader partition on ../chrootdir: ok
 </pre>
 
