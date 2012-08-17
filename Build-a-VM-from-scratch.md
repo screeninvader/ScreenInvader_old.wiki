@@ -1,12 +1,17 @@
-To build a VM image from scratch you can use the makeimage script. The script creates a file (tsarbomba.dd) and configures it as block device via losetup. This loopback device is then used as the target for the makedisk script.
-Don't forget to check your max_part setting of the loop module. On e.g. openSUSE 12.1 this is not set at all and means that you don't get devices for the partitions on your loop devices ([lwn article](http://lwn.net/Articles/274113/)).
+To build a VM image from scratch you can use makeimage.sh. The script creates a disk image file and prepares it for installation using makestick.sh.
 
-# Create and prepare the tsarmbomba.dd file, setup the loopback device and mount the screen invader partition  
+## Build a bootable disk image
+Create the directory "./vmfs" so makeimage.sh can automatically mount the disk image to that directory.
+<pre>
+$ mkdir -p ./vmfs
+</pre>
+
+Generate the disk image "screeninvader.dd" with a size of 1000MB and mount it to "./vmfs".
 
 <pre>
-$ sudo ./makeimage.sh 1000
-Mountpoint ../chrootdir is unused: ok
-Creating disk image file tsarbomba.dd of size 1000 MB: ok
+$ sudo ./makeimage.sh -c ./vmfs -s 1000 test.dd
+Mountpoint ./vmfs is unused: ok
+Creating disk image file /home/elchaschab/devel/ScreenInvader/test.dd of size 1000 MB: ok
 Setting up disk image file on loopback device /dev/loop0: ok
 'extlinux' installed: ok
 'parted' installed: ok
@@ -24,24 +29,40 @@ Umount file system: ok
 Remove temporary mount dir: ok
 Install syslinux mbr: ok
 Check file system: ok
+Run makestick.sh -s 1000 /dev/loop0: ok
+Read partition offset: ok
+Sync: ok
 Detaching disk image file: ok
-Mounting screen invader partition on ../chrootdir: ok
+Mounting screen invader partition on ./vmfs: ok
 </pre>
 
-# Then bootstrap as usual
+<br/>
+****
+
+_Note: **If** makeimage fails on "Make partition" your loop kernel module may not be configured to support partitions. You can fix that by configuring the loop module accordingly._
 
 <pre>
-$ sudo ./bootstrap.sh $args ../chrootdir/
+echo "options loop max_part=63" > /etc/modprobe.d/loop_max_part.conf
 </pre>
 
-# Unmount chrootdir ...
+_You should either reboot or reload the loop module for the settings to take effect._
+
+****
+<br/>
+
+
+## Bootstrap the file system.
+<pre>
+$ sudo ./bootstrap.sh ./vmfs
+</pre>
+
+and unmount it.
 
 <pre>
-$ sudo umount ../chrootdir/
+$ sudo umount ./vmfs
 </pre>
 
-# ... and run the disk image in qemu with
-
+## Boot the image with qemu
 <pre>
 $ ./runimage.sh
 </pre>
