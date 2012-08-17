@@ -35,8 +35,6 @@ Sync: ok
 Detaching disk image file: ok
 Mounting screen invader partition on ./vmfs: ok
 </pre>
-
-<br/>
 ****
 
 _Note: **If** makeimage fails on "Make partition" your loop kernel module may not be configured to support partitions. You can fix that by configuring the loop module accordingly._
@@ -48,9 +46,6 @@ echo "options loop max_part=63" > /etc/modprobe.d/loop_max_part.conf
 _You should either reboot or reload the loop module for the settings to take effect._
 
 ****
-<br/>
-
-
 ## Bootstrap the file system.
 <pre>
 $ sudo ./bootstrap.sh ./vmfs
