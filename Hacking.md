@@ -16,10 +16,12 @@ In the base directory of the ScreenInvader project tree there are two scripts of
 <pre>
 makestick.sh - Prepare a file system for installation of the ScreenInvader system.
 
-Usage: ./makestick.sh &lt;device-file&gt; [&lt;sizeInM&gt;]
+Usage: ./makestick.sh [-z][-s &lt;sizeInM&gt;] &lt;device-file&gt;
 
-&lt;device-file&gt;    a block special device.
-&lt;sizeInM&gt;        the size of the resulting file system in megabytes.
+  &lt;device-file&gt;    a block special device.
+Options:
+  -s &lt;sizeInM&gt;     overwrite the default (= 500MB) file system size.
+  -z               write zeroes to the device before creating the partition
 </pre>
 
 <pre>
@@ -47,7 +49,7 @@ cd ScreenInvader
 sudo umount /dev/sdX
 
 # See makestick.log for verbose output
-sudo ./makestick.sh /dev/sdX 500
+sudo ./makestick.sh /dev/sdX
 </pre>
 
 ### Bootstrap the file system
@@ -120,8 +122,8 @@ You're fine with the package selection and system configuration and just want to
 Oops. Something not right? First have a look at the logfiles, in particular makestick.log and bootstrap.log should reveal what happened. But sometimes debugging the system cold is to much of an effort. In that case you might want to bootstrap a system with extra-packages (defined in PKG_EXTRA) and debugging options enabled using the "-x" flag.
 
 <pre>
-# often it's a good idea to have some spare disk space for debugging. 
-./makestick.sh /dev/sdX 1000
+# it's a good idea to have some spare disk space for debugging. 
+./makestick.sh -s 1000 /dev/sdX 
 
 # Bootstrap with extra packages and debugging options.
 ./bootstrap.sh -x chrootdir
