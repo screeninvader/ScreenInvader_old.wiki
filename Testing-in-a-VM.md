@@ -32,5 +32,5 @@ Note that "-net user,hostfwd=tcp::5555-:80,hostfwd=tcp::5556-:22" does not allow
 
 ## Howto make the .vdi ImageFile
 <pre>
-vboxmanage convertfromraw screeninvader.dd screeninvader.dd.vdi
+VBoxManage convertfromraw screeninvader_20_09_2012.dd screeninvader_20_09_2012.dd.vdi
 </pre>
