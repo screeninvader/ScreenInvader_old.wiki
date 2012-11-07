@@ -44,6 +44,22 @@ echo "options loop max_part=63" > /etc/modprobe.d/loop_max_part.conf
 </pre>
 
 _You should either reboot or reload the loop module for the settings to take effect._
+****
+
+_Note: **If** makeimage fails on "Make partition" and loop is built into the kernel it can be configured at startup with grub. Edit **/etc/default/grub** and add:_
+
+<pre>
+...
+GRUB_CMDLINE_LINUX="loop.max_part=63"
+...
+</pre>
+
+_To take effect you will need to remake the grub-config and reboot:_
+
+<pre>
+sudo grub2-mkconfig
+sudo reboot
+</pre>
 
 ****
 ## Bootstrap the file system.
