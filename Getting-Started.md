@@ -13,7 +13,7 @@ There is a pre built image that you can simply write to an external storage devi
 
 Open a Terminal. And use wget to download the latest image.
 <pre>
-wget https://github.com/downloads/Metalab/ScreenInvader/screeninvader_20_09_2012.dd.xz
+wget https://github.com/downloads/Metalab/ScreenInvader/screeninvader_beta_0.5.xz
 </pre>
 
 Change to root user and write the image to the storage device.
