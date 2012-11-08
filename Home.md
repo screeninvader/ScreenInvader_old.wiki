@@ -7,5 +7,5 @@ You are looking for the ScreenInvader if you'd like to:
 * create playlists collaboratively
 * quickly hack custom presentation features (e.g. new web portals as video sources)
 
-Since it's just a software distribution you'll need to install it on [supported hardware](supported-hardware).
-Please checkout out the [getting started](getting-started) guide for instructions on how do that.
+Since it's just a software distribution you'll need to install it on [supported hardware](wiki/supported-hardware).
+Please checkout out the [getting started](wiki/getting-started) guide for instructions on how do that.
