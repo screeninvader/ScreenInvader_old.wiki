@@ -1,7 +1,7 @@
 # Prerequisites
 * A screen
 * A speaker system.
-* An ethernet connection since wifi is currently not supported.
+* An internet connection via wifi or ethernet
 * A x86 compatible PC/Notebook. (Though there is some basic support for ARM - see: [[Hacking]])
 * An external storage device with at least 512MB. (e.g. a USB stick or SD card)
 
@@ -19,7 +19,7 @@ wget https://github.com/downloads/Metalab/ScreenInvader/screeninvader_beta_0.5.x
 Change to root user and write the image to the storage device.
 You need xz-utils to decompress the image.
 <pre>
-xzcat screeninvader_20_09_2012.dd.xz > /dev/sdX
+xzcat screeninvader_beta_0.5.xz > /dev/sdX
 </pre>
 
 
@@ -28,7 +28,7 @@ xzcat screeninvader_20_09_2012.dd.xz > /dev/sdX
 * First, extract the .xz image, if you don't have any software to do so, you can use ''7-zip for Windows''.
 * Download 7-zip from [here](http://www.7-zip.org/).
 * Install 7-zip
-* The extracted image file will have the extension .dd, but the program we use to write the image doesn't associate with this extension, so right click the file and choose rename, and replace the .dd with .img
+* The extracted image file will have no extension, but the program we use to write the image doesn't associate with this extension, so right click the file and choose rename, and add .img to the end of the filename.
 * Download the image writer from [here](https://launchpad.net/win32-image-writer/+download), choosing the latest release of the binary (the first download link).
 * Extract the contents of the .zip to a known directory.
 * Run the .exe labled 'W32DiskImager.exe'
