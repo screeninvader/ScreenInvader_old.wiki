@@ -36,12 +36,14 @@ xzcat screeninvader_beta_0.5.xz > /dev/sdX
 * Select the drive letter/mount point for the storage device (please verify this is the correct device)
 * Click 'Write' to begin writing the image to the storage device.
 
-## Connect and configure
+## Connect
 Connect the PC/Notebook to your dhcp enabled network and insert the storage device.
 When you power it on it will automatically be assigned a network address by the dhcp server. That address is displayed on screen.
 
 ### Open the web interface in your browser 
 ![webinterface](https://raw.github.com/Metalab/ScreenInvader/master/src/lounge/www/_inc/img/webinterface.png)
 
-### Click the admin button
+### Configure
+Click the admin button. The default user is root and the password is lounge.
+
 ![admininterface](https://raw.github.com/Metalab/ScreenInvader/master/src/lounge/www/_inc/img/admininterface.png)
