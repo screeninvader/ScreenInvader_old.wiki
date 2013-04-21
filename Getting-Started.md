@@ -41,7 +41,7 @@ Connect the PC/Notebook to your dhcp enabled network and insert the storage devi
 When you power it on it will automatically be assigned a network address by the dhcp server. That address is displayed on screen.
 
 ### Open the web interface in your browser 
-[webinterface](http://metalab.github.com/ScreenInvader/src/lounge/www/_inc/img/webinterface.png)
+[webinterface](https://raw.github.com/Metalab/ScreenInvader/master/src/lounge/www/_inc/img/webinterface.png)
 
 ### Click the admin button
-[admininterface](http://metalab.github.com/ScreenInvader/images/admininterface.png)
+[admininterface](https://raw.github.com/Metalab/ScreenInvader/master/src/lounge/www/_inc/img/admininterface.png)
