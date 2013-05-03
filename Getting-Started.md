@@ -1,7 +1,6 @@
 # Prerequisites
 * A screen
 * A speaker system.
-* An ethernet with a dhcp server
 * A x86 compatible PC/Notebook. (Though there is some basic support for ARM - see: [[Hacking]])
 * An external storage device with at least 1024MB. (e.g. a USB stick or SD card)
 
@@ -36,9 +35,12 @@ xzcat screeninvader_0.6.dd.xz > /dev/sdX
 * Select the drive letter/mount point for the storage device (please verify this is the correct device)
 * Click 'Write' to begin writing the image to the storage device.
 
+## Boot it
+On first boot you are presented with a configuration menu. You need to connect a screen and a keyboard for initial configuration
+
 ## Connect
-Connect the PC/Notebook to your dhcp enabled network and insert the storage device.
-When you power it on it will automatically be assigned a network address by the dhcp server. That address is displayed on screen.
+Connect the PC/Notebook to your network and insert the storage device.
+When you power it on it will automatically be assigned a network address according to the first boot configuration. That address is displayed on screen.
 
 ### Open the web interface in your browser 
 ![webinterface](https://raw.github.com/Metalab/ScreenInvader/master/src/lounge/www/_inc/img/webinterface.png)
