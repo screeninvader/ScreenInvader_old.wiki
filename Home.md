@@ -1,4 +1,4 @@
-The ScreenInvader is a debian based linux distribution, all about presenting content on a screen and sound system. 
+The ScreenInvader is a debian based linux distribution, all about presenting content on a screen and sound system - it is best described as a social tv.
 It almost exclusively is developed at the [Metalab Lounge Labs](https://metalab.at/wiki/Lounge).
 
 You are looking for the ScreenInvader if you'd like to:
