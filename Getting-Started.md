@@ -12,7 +12,7 @@ There is a pre built image that you can simply write to an external storage devi
 
 Open a Terminal. And use wget to download the latest image.
 <pre>
-wget https://dl.dropboxusercontent.com/u/90533294/screeninvader_0.6.dd.xz
+wget https://dl.dropboxusercontent.com/u/90533294/screeninvader_0.7.dd.xz
 </pre>
 
 Change to root user and write the image to the storage device.
