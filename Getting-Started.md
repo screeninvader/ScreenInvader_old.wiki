@@ -18,7 +18,7 @@ wget https://dl.dropboxusercontent.com/u/90533294/screeninvader_0.8.dd.xz
 Change to root user and write the image to the storage device.
 You need xz-utils to decompress the image.
 <pre>
-xzcat screeninvader_0.6.dd.xz > /dev/sdX
+xzcat screeninvader_0.8.dd.xz > /dev/sdX
 </pre>
 
 
