@@ -28,7 +28,7 @@ xzcat screeninvader_0.9.dd.xz > /dev/sdX
 * Download 7-zip from [here](http://www.7-zip.org/).
 * Install 7-zip
 * The extracted image file will have no extension, but the program we use to write the image doesn't associate with this extension, so right click the file and choose rename, and add .img to the end of the filename.
-* Download the image writer from [here](https://launchpad.net/win32-image-writer/+download), choosing the latest release of the binary (the first download link).
+* Download the image writer from [here](http://sourceforge.net/projects/win32diskimager/).
 * Extract the contents of the .zip to a known directory.
 * Run the .exe labled 'W32DiskImager.exe'
 * Select the ScreenInvader Image file
