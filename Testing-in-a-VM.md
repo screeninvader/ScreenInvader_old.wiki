@@ -5,9 +5,10 @@ We are going to use a kernel for the vexpress-a9 because a full blown a20 kernel
 
 # Get the kernel
 
+<pre>
 wget https://mirrors.romanrm.net/sunxi/qemu/initrd.img-3.2.0-4-vexpress
 wget https://mirrors.romanrm.net/sunxi/qemu/vmlinuz-3.2.0-4-vexpress
-
+</pre>
 # Install Qemu
 
 <pre>
