@@ -1,36 +1,24 @@
 You can use virtual machines to test your ScreenInvader builds if you don't have spare hardware at hands.
-To boot from a ScreenInvader image you'll need to unpack it first.
+Currently this is a rather theoretical document since there is no arm release of the screeninvader yet. anyway if you feel like you really should have a screeninvader image for testing try to ask for it on the [mailing list](https://lists.metalab.at/mailman/listinfo/screeninvader).
+
+We are going to use a kernel for the vexpress-a9 because a full blown a20 kernel won't boot. please note that the emualted hardware is quite different (though functional) - if you need to test e.g. video playback performance or want to hack on the alsa configuration, you will need real hardware.
+
+# Get the kernel
+
+wget https://mirrors.romanrm.net/sunxi/qemu/initrd.img-3.2.0-4-vexpress
+wget https://mirrors.romanrm.net/sunxi/qemu/vmlinuz-3.2.0-4-vexpress
+
+# Install Qemu
+
 <pre>
-unxz screeninvader.dd.xz
+apt-get install qemu-system
 </pre>
 
-# Qemu
+# Boot the screeninvader
+You'll need to replace image.dd with a screeninvader image file.
 
-Qemu works very well and is the most flexible choice, though it does not support graphics acceleration which makes it a bad choice for testing video playback related features.
-Even without kvm qemu does a good job but if kvm is available for your system you'll have a better experience enabling it (Requirements for KVM support: http://www.linux-kvm.org/page/FAQ#What_do_I_need_to_use_KVM.3F). 
-
-## Enabling kvm
-To enable kvm you need to load the kernel modules for your cpu.
 <pre>
-modprobe kvm
-# if your host system has an amd cpu please load kvm-amd instead of kvm-intel
-modprobe kvm-intel
-</pre>
-
-## Running qemu with kvm support
-<pre>
-# if you don't have kvm support just ommit the "-enable-kvm" switch
-qemu -sdl -soundhw ac97 -sdl -enable-kvm -hda screeninvader.dd -net user,hostfwd=tcp::5555-:80,hostfwd=tcp::5556-:22 -net nic -m 256
-
-# Ubuntu 12.04 LTS
-qemu-system-{arch} -sdl -soundhw ac97 -sdl -enable-kvm -hda screeninvader.dd -net user,hostfwd=tcp::5555-:80,hostfwd=tcp::5556-:22 -net nic -m 256
+qemu-system-arm -M vexpress-a9 -kernel vmlinuz-3.2.0-4-vexpress -initrd initrd.img-3.2.0-4-vexpress -append root=/dev/mmcblk0p2 -drive if=sd,cache=unsafe,file=image.dd -sdl -net user,hostfwd=tcp::5555-:80,hostfwd=tcp::5556-:22 -net nic
 </pre>
 
 Note that "-net user,hostfwd=tcp::5555-:80,hostfwd=tcp::5556-:22" does not allow any incoming network traffic to the guest system except for tcp connections on port 5555 and 5556 of the host system which are forwarded to the webserver and ssh server of the guest system. Please refer to the qemu documentation for more information on how to configure network settings.
-
-# VirtualBox
-
-## Howto make the .vdi ImageFile
-<pre>
-VBoxManage convertfromraw screeninvader_20_09_2012.dd screeninvader_20_09_2012.dd.vdi
-</pre>
